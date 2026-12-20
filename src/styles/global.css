@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #8f1402;
+  --color-brand-dark: #6a0e01;
+  --color-ink: #1d1a19;
+  --color-muted: #5f5754;
+  --color-warm: #f7f2f0;
+  --color-line: #e6dcd8;
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden; /* safety net: never scroll sideways */
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-7 py-4 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+  .btn-red {
+    @apply bg-brand text-white hover:bg-brand-dark focus-visible:outline-brand;
+  }
+  .btn-white {
+    @apply bg-white text-brand hover:bg-warm focus-visible:outline-white;
+  }
+  .btn-outline-white {
+    @apply border-2 border-white text-white hover:bg-white/10 focus-visible:outline-white;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.2em] text-brand;
+  }
+  .section-title {
+    @apply text-4xl font-extrabold tracking-tight text-ink md:text-5xl;
+  }
+}

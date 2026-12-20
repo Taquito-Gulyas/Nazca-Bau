@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg viewBox="20 6 160 164" class={className} aria-hidden="true" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polyline points="30,62 100,16 170,62" stroke="currentColor" stroke-width="10"></polyline>
+  <rect x="48" y="80" width="24" height="84" fill="currentColor"></rect>
+  <rect x="128" y="80" width="24" height="84" fill="currentColor"></rect>
+  <polygon points="48,80 72,80 152,164 128,164" fill="currentColor"></polygon>
+</svg>

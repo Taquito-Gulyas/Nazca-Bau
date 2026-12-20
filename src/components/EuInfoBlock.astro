@@ -1,0 +1,34 @@
+---
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const translation = t('eu.sentenceTranslation');
+
+// TODO: replace this placeholder with the official horizontal beneficiary information block
+// (Visual identity manual, section 5.10): Széchenyi Terv Plusz logo + lettering, the
+// "Építsük együtt Magyarországot!" slogan, Magyarország Kormánya logo and the EU logo, in colour,
+// with the dashed frame. Put the exported image in /public (e.g. eu-infoblock.png) and render it with <img>.
+const logos = ['Széchenyi Terv Plusz', 'Magyarország Kormánya', 'Európai Unió'];
+---
+
+<div class="flex flex-col gap-5 rounded-xl border-2 border-dashed border-muted bg-white p-5 text-ink lg:flex-row lg:items-center lg:gap-6 lg:px-8" role="note" aria-label={t('eu.label')}>
+  <div class="flex flex-wrap gap-3">
+    {
+      logos.map((l) => (
+        <div class="flex h-16 w-full items-center justify-center rounded-lg bg-warm px-3 text-center text-xs font-medium text-muted sm:w-[210px]">
+          {l}
+        </div>
+      ))
+    }
+  </div>
+  <div class="flex min-w-0 flex-col gap-1.5">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{t('eu.label')}</p>
+    <p class="font-semibold leading-6">{t('eu.sentence')}</p>
+    {translation && <p class="text-sm leading-5 text-muted">{translation}</p>}
+  </div>
+</div>

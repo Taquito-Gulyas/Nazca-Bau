@@ -1,0 +1,6 @@
+# pnpm settings (this is a single-package project, not a monorepo).
+# pnpm blocks dependency install scripts by default; these two need theirs
+# (esbuild for the dev server/build, sharp for Astro image optimisation).
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

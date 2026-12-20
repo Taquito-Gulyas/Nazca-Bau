@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const items = [
+  { icon: 'phone', label: t('contact.phone'), value: '+36 30 229 4269', href: 'tel:+36302294269' },
+  { icon: 'mail', label: t('contact.email'), value: 'istvankorcsog72@gmail.com', href: 'mailto:istvankorcsog72@gmail.com' },
+  { icon: 'pin', label: t('contact.address'), value: 'Szugló utca 82., 1141 Budapest' },
+  { icon: 'clock', label: t('contact.hours'), value: t('contact.hoursValue') },
+] as const;
+---
+
+<section id="contact" class="bg-white">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-14 px-6 py-20 lg:px-20 lg:py-28">
+    <div class="flex flex-col gap-3.5">
+      <p class="eyebrow">{t('contact.eyebrow')}</p>
+      <h2 class="section-title">{t('contact.title')}</h2>
+      <p class="max-w-2xl text-lg leading-7 text-muted">{t('contact.intro')}</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:gap-16 xl:grid-cols-[520px_minmax(0,1fr)]">
+      <ul class="flex flex-col gap-7">
+        {
+          items.map((i) => (
+            <li class="flex items-center gap-5">
+              <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-warm text-brand">
+                <Icon name={i.icon} class="h-6 w-6" />
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{i.label}</p>
+                {'href' in i ? (
+                  <a href={i.href} class="text-lg font-bold [overflow-wrap:anywhere] hover:text-brand md:text-xl">{i.value}</a>
+                ) : (
+                  <p class="text-lg font-bold [overflow-wrap:anywhere] md:text-xl">{i.value}</p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <!-- TODO: replace with a map embed (Google Maps / OpenStreetMap iframe) once the final address is confirmed -->
+      <div class="flex min-h-72 flex-col items-center justify-center gap-3 rounded-2xl bg-line text-muted">
+        <Icon name="pin" class="h-10 w-10 text-brand" />
+        <span class="font-medium">{t('contact.map')}</span>
+      </div>
+    </div>
+  </div>
+</section>

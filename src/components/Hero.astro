@@ -1,0 +1,37 @@
+---
+import EuInfoBlock from './EuInfoBlock.astro';
+import { useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="home" class="bg-brand text-white">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-12 px-6 pb-12 pt-12 lg:px-20 lg:pt-16">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_560px]">
+      <div class="flex min-w-0 flex-col gap-7">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] opacity-80">{t('hero.eyebrow')}</p>
+        <h1 class="break-words text-5xl font-extrabold leading-[1.1] tracking-tight md:text-6xl xl:text-7xl">
+          <span class="block">{t('hero.title1')}</span>
+          <span class="block">{t('hero.title2')}</span>
+        </h1>
+        <p class="max-w-xl text-lg leading-8 opacity-90 md:text-xl">{t('hero.text')}</p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#services" class="btn btn-white">{t('hero.ctaServices')}</a>
+          <a href="#contact" class="btn btn-outline-white">{t('hero.ctaContact')}</a>
+        </div>
+      </div>
+
+      <!-- TODO: replace with a real photo, e.g. <Image src={heroImg} alt="..." class="h-full w-full object-cover" /> -->
+      <div class="flex h-72 items-center justify-center rounded-2xl bg-white/15 text-base font-medium text-white/85 lg:h-[400px]">
+        {t('hero.photo')}
+      </div>
+    </div>
+
+    <EuInfoBlock lang={lang} />
+  </div>
+</section>

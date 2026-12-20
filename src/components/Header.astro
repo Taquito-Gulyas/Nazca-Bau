@@ -1,0 +1,66 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { localeUrl, useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const home = localeUrl(lang);
+const links = [
+  { href: '#home', label: t('nav.home') },
+  { href: '#services', label: t('nav.services') },
+  { href: '#gallery', label: t('nav.gallery') },
+  { href: '#contact', label: t('nav.contact') },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-white">
+  <div class="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-10 xl:px-20">
+    <a href={home} class="flex items-center gap-3 text-brand" aria-label="Nazca Bau">
+      <Logo class="h-10 w-10" />
+      <span class="hidden text-[22px] font-extrabold tracking-[0.1em] md:inline">NAZCA BAU</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex xl:gap-10" aria-label="Main">
+      {
+        links.map((l, i) => (
+          <a href={l.href} class:list={['font-medium transition-colors hover:text-brand', i === 0 && 'font-semibold text-brand']}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-4">
+      <LanguageSwitch lang={lang} />
+      <a href="#contact" class="btn btn-red hidden py-3! lg:inline-flex">{t('nav.contact')}</a>
+
+      <details data-dropdown class="group relative lg:hidden">
+        <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg border border-line [&::-webkit-details-marker]:hidden" aria-label={t('nav.menu')}>
+          <Icon name="menu" class="h-6 w-6" />
+        </summary>
+        <nav class="absolute right-0 top-14 flex w-56 flex-col rounded-xl border border-line bg-white p-2 shadow-lg" aria-label="Mobile">
+          {links.map((l) => <a href={l.href} class="rounded-lg px-4 py-3 font-medium hover:bg-warm">{l.label}</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Close any open dropdown (language / mobile menu) on outside click or Escape.
+  const dropdowns = () => document.querySelectorAll<HTMLDetailsElement>('details[data-dropdown][open]');
+  document.addEventListener('click', (e) => {
+    dropdowns().forEach((d) => {
+      if (!d.contains(e.target as Node)) d.removeAttribute('open');
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') dropdowns().forEach((d) => d.removeAttribute('open'));
+  });
+</script>

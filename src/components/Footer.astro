@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+import { localeUrl, useTranslations } from '../i18n/utils';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const links = [
+  { href: '#home', label: t('nav.home') },
+  { href: '#services', label: t('nav.services') },
+  { href: '#gallery', label: t('nav.gallery') },
+  { href: '#contact', label: t('nav.contact') },
+];
+---
+
+<footer class="bg-brand-dark text-white">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-10 px-6 pb-10 pt-14 lg:px-20">
+    <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+      <a href={localeUrl(lang)} class="flex items-center gap-3" aria-label="Nazca Bau">
+        <Logo class="h-10 w-10" />
+        <span class="text-[22px] font-extrabold tracking-[0.1em]">NAZCA BAU</span>
+      </a>
+      <nav class="flex flex-wrap gap-x-10 gap-y-3" aria-label="Footer">
+        {links.map((l) => <a href={l.href} class="font-medium text-white/85 hover:text-white">{l.label}</a>)}
+      </nav>
+    </div>
+    <hr class="border-white/20" />
+    <div class="flex flex-col justify-between gap-3 text-sm text-white/80 md:flex-row">
+      <p>© {new Date().getFullYear()} Nazca Bau Kft. {t('footer.rights')}</p>
+      <p>{t('eu.sentence')}</p>
+    </div>
+  </div>
+</footer>
